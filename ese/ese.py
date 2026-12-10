@@ -3,10 +3,12 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+from pathlib import Path
 
 st.set_page_config(page_title="Student Performance Analytics", layout="wide")
 
-df = pd.read_csv("StudentPerformanceFactors - StudentPerformanceFactors.csv")
+APP_DIR = Path(__file__).resolve().parent
+df = pd.read_csv(APP_DIR / "StudentPerformanceFactors - StudentPerformanceFactors.csv")
 df.fillna(df.median(numeric_only=True), inplace=True)
 df["Student_Efficiency"] = df["Exam_Score"] / df["Hours_Studied"].replace(0, np.nan)
 df["Performance_Category"] = np.where(df["Exam_Score"] >= 80, "Excellent",np.where(df["Exam_Score"] >= 60, "Good", "Needs Improvement"))
